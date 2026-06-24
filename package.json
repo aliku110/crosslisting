@@ -1,0 +1,20 @@
+{
+  "name": "crosslisting-ai",
+  "version": "1.0.0",
+  "description": "AI Listing Generator for Cross-Border E-Commerce Sellers",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "openai": "^4.86.0",
+    "stripe": "^17.6.0",
+    "uuid": "^11.1.0"
+  }
+}

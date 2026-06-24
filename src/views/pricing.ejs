@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a href="/" class="logo">CrossListing AI</a>
+      <div class="nav-links">
+        <a href="/">首页</a>
+        <a href="/pricing">定价</a>
+        <a href="/dashboard" class="btn btn-sm">控制台</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="pricing-section">
+    <div class="container">
+      <h1>简单透明的定价</h1>
+      <div class="pricing-grid">
+        <div class="pricing-card free">
+          <h3>免费版</h3>
+          <div class="price">¥0</div>
+          <ul>
+            <li>5 次 AI 生成</li>
+            <li>支持所有平台</li>
+            <li>历史记录</li>
+            <li>API 接入</li>
+          </ul>
+          <a href="/dashboard" class="btn">开始使用</a>
+        </div>
+        <div class="pricing-card pro featured">
+          <div class="badge">推荐</div>
+          <h3>Pro</h3>
+          <div class="price">¥19 <span>/月</span></div>
+          <ul>
+            <li>无限生成</li>
+            <li>支持所有平台</li>
+            <li>历史记录</li>
+            <li>API 接入</li>
+            <li>优先支持</li>
+          </ul>
+          <button class="btn btn-primary" onclick="subscribe()">升级 Pro</button>
+        </div>
+        <div class="pricing-card enterprise">
+          <h3>企业版</h3>
+          <div class="price">定制</div>
+          <ul>
+            <li>无限生成</li>
+            <li>私有部署</li>
+            <li>定制模型</li>
+            <li>专属支持</li>
+          </ul>
+          <a href="mailto:admin@crosslisting.ai" class="btn">联系我们</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    async function subscribe() {
+      const key = localStorage.getItem('apiKey');
+      if (!key) {
+        alert('请先在控制台注册并获取 API Key');
+        window.location.href = '/dashboard';
+        return;
+      }
+      try {
+        const res = await fetch('/api/payments/create-checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-api-key': key },
+          body: JSON.stringify({ apiKey: key }),
+        });
+        const data = await res.json();
+        if (data.url) window.location.href = data.url;
+        else alert('创建支付会话失败: ' + (data.error || 'unknown'));
+      } catch (e) {
+        alert('网络错误: ' + e.message);
+      }
+    }
+  </script>
+
+  <footer class="footer">
+    <div class="container">
+      <p>CrossListing AI — 让跨境卖家的营销文案不再难</p>
+    </div>
+  </footer>
+</body>
+</html>
